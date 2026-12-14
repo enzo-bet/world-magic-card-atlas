@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://world-magic-card-atlas.vercel.app/sitemap.xml

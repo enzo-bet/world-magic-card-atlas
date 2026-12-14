@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic: The Gathering strategy guides · World Magic Card Atlas</title>
+<meta name="description" content="Free Magic: The Gathering strategy guides: the color pie, deckbuilding and the mana curve, aggro, control, combo and other archetypes, every format, Commander, drafting and common mistakes.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta name="google-adsense-account" content="ca-pub-4542412548451450">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4542412548451450" crossorigin="anonymous"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e0d16">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<style>
+.strat-hero { text-align: center; } .strat-hero .lead { margin: 0 auto; }
+.stabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 18px 0 22px; position: sticky; top: 64px; z-index: 5; padding: 10px; border-radius: 16px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
+.stabs button { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: 600 13.5px var(--sans); cursor: pointer; }
+.stabs button[aria-selected=true] { background: var(--accent); color: #0f0b08; border-color: var(--accent); }
+.sguide { max-width: 860px; margin: 0 auto 26px; padding: 22px 26px; border-radius: 20px; background: linear-gradient(180deg, var(--surface), var(--bg2)); border: 1px solid var(--border-soft); line-height: 1.65; }
+.sguide[hidden] { display: none; } .sguide h2 { margin-top: 0; } .sguide h3 { margin: 22px 0 8px; font-size: 18px; }
+.sguide li { margin: 4px 0; }
+.scard { color: var(--accent); font-weight: 600; text-decoration: underline dotted; text-underline-offset: 3px; }
+.scards { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.scards .scard { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; width: 118px; font-size: 12px; text-align: center; text-decoration: none; color: var(--text); }
+.scards .scard img { width: 118px; aspect-ratio: 488 / 680; object-fit: cover; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.45); transition: transform .15s; }
+.scards .scard:hover img { transform: translateY(-3px) scale(1.03); }
+.spie { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0; }
+.spie > div, .sarch > div { padding: 14px 16px; border-radius: 16px; background: var(--bg2); border: 1px solid var(--border-soft); border-top: 4px solid var(--c, var(--accent)); }
+.spie b:first-child { font-size: 17px; }
+.sarch { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; } .sarch h3 { margin-top: 0; }
+.sgrid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; } @media (max-width: 640px) { .sgrid2 { grid-template-columns: 1fr; } }
+.stable { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; } .stable th, .stable td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: top; } .stable th { color: var(--muted); font-weight: 600; }
+@media (max-width: 640px) { .stable { display: block; overflow-x: auto; } }
+.stip { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.scurve { display: flex; align-items: flex-end; gap: 12px; height: 150px; margin: 12px 0; padding: 0 6px; }
+.scurve div { flex: 1; height: var(--h); min-height: 24px; position: relative; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--accent), var(--accent2)); display: flex; justify-content: center; }
+.scurve b { color: #0f0b08; margin-top: 4px; } .scurve span { position: absolute; bottom: -22px; color: var(--muted); font-size: 12px; }
+.scurve + p { margin-top: 30px; }
+.sdl dt { font-weight: 700; margin-top: 12px; } .sdl dd { margin: 2px 0 0; color: var(--muted); }
+.sfoot { max-width: 860px; margin: 0 auto 30px; font-size: 12px; }
+.spop { position: fixed; z-index: 60; width: 220px; pointer-events: none; border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.6); }
+@media (hover: none) { .spop { display: none; } }
+</style>
+</head>
+<body data-page="strategy">
+<main class="strat"><section class="hero strat-hero"><p class="kicker">Strategies · Written for this site</p><h1>Play Magic <span class="grad">better</span></h1>
+  <p class="lead">Ten short guides, from your first deck to your hundredth draft: how the colors think, how to build a deck that works, the big archetypes, every major format, Commander, drafting and the habits that win close games. Click any card name to see the card.</p></section>
+
+<nav class="stabs" id="stabs" role="tablist" aria-label="Strategy guides">
+  <button type="button" role="tab" data-t="start">🌱 Getting started</button>
+  <button type="button" role="tab" data-t="colors">🎨 The color pie</button>
+  <button type="button" role="tab" data-t="build">🧱 Deckbuilding</button>
+  <button type="button" role="tab" data-t="arche">⚔️ Archetypes</button>
+  <button type="button" role="tab" data-t="formats">🏆 Formats</button>
+  <button type="button" role="tab" data-t="commander">👑 Commander</button>
+  <button type="button" role="tab" data-t="draft">📦 Draft and Sealed</button>
+  <button type="button" role="tab" data-t="play">🧠 Playing better</button>
+  <button type="button" role="tab" data-t="mistakes">⚠️ Common mistakes</button>
+  <button type="button" role="tab" data-t="words">📖 Words to know</button>
+</nav>
+
+<article class="sguide" data-g="start">
+  <h2>🌱 Getting started</h2>
+  <p>Magic: The Gathering is a game for two or more players. Each player starts at 20 life (40 in Commander) and wins by bringing every opponent to 0. You do that with a deck of cards: <b>lands</b> that make mana, and <b>spells</b> that use the mana.</p>
+  <h3>How a turn works</h3>
+  <ol>
+    <li><b>Untap</b> everything you control, then <b>draw</b> a card (the player who goes first skips this draw on their first turn).</li>
+    <li><b>Main phase:</b> play one land if you like, and cast creatures, artifacts, enchantments and sorceries.</li>
+    <li><b>Combat:</b> choose which of your creatures attack. Your opponent chooses which of their untapped creatures block. Unblocked creatures deal their damage to the player.</li>
+    <li><b>Second main phase,</b> then <b>end</b> your turn. You can cast instants and use abilities at almost any time, even on your opponent's turn.</li>
+  </ol>
+  <h3>The card types</h3>
+  <ul>
+    <li><b>Creatures</b> fight for you. The two numbers are power (damage dealt) and toughness (damage it can take this turn). A new creature can't attack until your next turn: it has "summoning sickness". Example: <a class="scard" href="#" data-k="green" data-q="13569" data-img="https://cards.scryfall.io/normal/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg">Llanowar Elves</a>.</li>
+    <li><b>Instants</b> can be cast at any time, even in the middle of combat. Example: <a class="scard" href="#" data-k="red" data-q="8851" data-img="https://cards.scryfall.io/normal/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg">Lightning Bolt</a>.</li>
+    <li><b>Sorceries</b> are one-shot effects cast only in your main phase when nothing else is happening. Example: <a class="scard" href="#" data-k="white" data-q="6750" data-img="https://cards.scryfall.io/normal/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg">Wrath of God</a>.</li>
+    <li><b>Artifacts</b> and <b>enchantments</b> stay on the battlefield and keep working. Examples: <a class="scard" href="#" data-k="colorless" data-q="13905" data-img="https://cards.scryfall.io/normal/front/f/c/fc817e07-c1f3-469f-9cf7-0945dea7400f.jpg">Sol Ring</a>, <a class="scard" href="#" data-k="blue" data-q="10795" data-img="https://cards.scryfall.io/normal/front/9/f/9f37c5b6-a59c-45cd-9a99-e9357fe9ea1b.jpg">Rhystic Study</a>.</li>
+    <li><b>Planeswalkers</b> are powerful allies with loyalty counters that you use once a turn. Opponents can attack them.</li>
+    <li><b>Lands</b> make mana. You may play only one land a turn, so a steady flow of lands matters more than anything in your first games.</li>
+  </ul>
+  <h3>Your first deck</h3>
+  <p>Start with two colors and a ready-made deck: a Starter Kit, a Commander precon or a Jumpstart pack. Play ten games with it before changing a card. You'll learn which cards you never want to draw and which ones win, and that tells you what to change. When you do build your own deck, the <a href="#build">deckbuilding guide</a> gives you a template that works.</p>
+  <div class="stip">💡 <b>Tip:</b> read your cards out loud when you play them. It helps your opponent and, more often than you'd think, helps you notice what the card really does.</div>
+</article>
+
+<article class="sguide" data-g="colors">
+  <h2>🎨 The color pie</h2>
+  <p>Magic has five colors, and each one wants different things and is good at different things. This is the "color pie". Knowing it tells you what your deck can and can't do, and what your opponent is likely to have.</p>
+  <div class="spie">
+    <div style="--c:#f8f3d6"><b>☀️ White</b><p><b>Wants:</b> order, community, rules. <b>Good at:</b> many small creatures working together, healing, taxing and stopping the opponent, removing creatures with <i>exile</i>, and "board wipes" that reset the game.</p><p class="scards"><a class="scard" href="#" data-k="white" data-q="23106" data-img="https://cards.scryfall.io/normal/front/f/7/f7e12477-d59f-442b-a678-1be746d0b7be.jpg">Swords to Plowshares</a> <a class="scard" href="#" data-k="white" data-q="6750" data-img="https://cards.scryfall.io/normal/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg">Wrath of God</a> <a class="scard" href="#" data-k="white" data-q="20297" data-img="https://cards.scryfall.io/normal/front/c/9/c9f8b8fb-1cd8-450e-a1fe-892e7a323479.jpg">Thalia, Guardian of Thraben</a></p></div>
+    <div style="--c:#3b82f6"><b>💧 Blue</b><p><b>Wants:</b> knowledge and perfection. <b>Good at:</b> drawing cards, countering spells, flying creatures, returning things to their owner's hand and copying. <b>Weak at:</b> killing creatures outright.</p><p class="scards"><a class="scard" href="#" data-k="blue" data-q="26576" data-img="https://cards.scryfall.io/normal/front/4/f/4f616706-ec97-4923-bb1e-11a69fbaa1f8.jpg">Counterspell</a> <a class="scard" href="#" data-k="blue" data-q="7049" data-img="https://cards.scryfall.io/normal/front/1/e/1ede3080-8c47-48a0-b757-92c3fa91fac0.jpg">Brainstorm</a> <a class="scard" href="#" data-k="blue" data-q="10795" data-img="https://cards.scryfall.io/normal/front/9/f/9f37c5b6-a59c-45cd-9a99-e9357fe9ea1b.jpg">Rhystic Study</a></p></div>
+    <div style="--c:#a1a1aa"><b>💀 Black</b><p><b>Wants:</b> power, at any price. <b>Good at:</b> killing creatures, making the opponent discard, bringing creatures back from the graveyard, and drawing cards by paying life.</p><p class="scards"><a class="scard" href="#" data-k="black" data-q="11652" data-img="https://cards.scryfall.io/normal/front/5/d/5dcd0c4e-4047-47a2-8969-c62616d457c2.jpg">Doom Blade</a> <a class="scard" href="#" data-k="black" data-q="31095" data-img="https://cards.scryfall.io/normal/front/b/2/b281a308-ab6b-47b6-bec7-632c9aaecede.jpg">Thoughtseize</a> <a class="scard" href="#" data-k="black" data-q="20903" data-img="https://cards.scryfall.io/normal/front/3/6/368b6903-5fc4-43e7-bd44-46b8107c8bb4.jpg">Reanimate</a></p></div>
+    <div style="--c:#ef4444"><b>🔥 Red</b><p><b>Wants:</b> freedom and emotion. <b>Good at:</b> direct damage ("burn"), fast aggressive creatures, haste, destroying artifacts and short bursts of extra mana. <b>Weak at:</b> long games and dealing with enchantments.</p><p class="scards"><a class="scard" href="#" data-k="red" data-q="8851" data-img="https://cards.scryfall.io/normal/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg">Lightning Bolt</a> <a class="scard" href="#" data-k="red" data-q="10613" data-img="https://cards.scryfall.io/normal/front/3/c/3c0f5411-1940-410f-96ce-6f92513f753a.jpg">Goblin Guide</a> <a class="scard" href="#" data-k="red" data-q="14706" data-img="https://cards.scryfall.io/normal/front/7/0/702c4781-670b-49ae-b511-90ed119841b0.jpg">Shivan Dragon</a></p></div>
+    <div style="--c:#22c55e"><b>🌳 Green</b><p><b>Wants:</b> growth and nature. <b>Good at:</b> extra lands and mana ("ramp"), the biggest creatures, fighting, and destroying artifacts and enchantments. <b>Weak at:</b> flyers and stopping spells.</p><p class="scards"><a class="scard" href="#" data-k="green" data-q="13569" data-img="https://cards.scryfall.io/normal/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg">Llanowar Elves</a> <a class="scard" href="#" data-k="green" data-q="18198" data-img="https://cards.scryfall.io/normal/front/a/7/a78f5d3f-74d6-4ec1-89c4-e24639d3f4ba.jpg">Cultivate</a> <a class="scard" href="#" data-k="green" data-q="18301" data-img="https://cards.scryfall.io/normal/front/2/7/276f5cee-a501-4658-bd4d-7a044bf1ccbc.jpg">Craterhoof Behemoth</a></p></div>
+  </div>
+  <h3>Pairs of colors</h3>
+  <p>Two-color decks cover each other's gaps. Each pair has a nickname from the Ravnica guilds, and a usual style:</p>
+  <ul class="sgrid2">
+    <li><b>Azorius</b> (white-blue): control and flyers.</li><li><b>Dimir</b> (blue-black): control, mill and tricks.</li>
+    <li><b>Rakdos</b> (black-red): aggressive and sacrifice.</li><li><b>Gruul</b> (red-green): big creatures, fast.</li>
+    <li><b>Selesnya</b> (green-white): tokens and +1/+1 counters.</li><li><b>Orzhov</b> (white-black): life drain and "aristocrats".</li>
+    <li><b>Izzet</b> (blue-red): instants, sorceries and spells-matter.</li><li><b>Golgari</b> (black-green): graveyard value.</li>
+    <li><b>Boros</b> (red-white): fast attackers and equipment.</li><li><b>Simic</b> (green-blue): ramp, card draw and counters.</li>
+  </ul>
+  <p>See every two-color and multicolored card in the <a href="browse.html?kind=multi">multicolored list</a>.</p>
+</article>
+
+<article class="sguide" data-g="build">
+  <h2>🧱 Deckbuilding</h2>
+  <p>A deck that works does three things: it plays a land every turn, it has something to do every turn, and it has a plan to win. Here is a template that gets you there.</p>
+  <h3>The 60-card template (Standard, Pioneer, Modern)</h3>
+  <table class="stable"><thead><tr><th>Part</th><th>How many</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Lands</td><td>22–26</td><td>24 is the default. Aggressive decks with cheap spells can go to 20–22; control decks with expensive spells want 25–26.</td></tr>
+    <tr><td>Creatures or threats</td><td>14–22</td><td>Your way to win. Aggressive decks run more, control decks fewer but stronger.</td></tr>
+    <tr><td>Removal and interaction</td><td>6–12</td><td>Answers to what the opponent does: kill spells, counterspells, discard.</td></tr>
+    <tr><td>Card advantage</td><td>2–6</td><td>Cards that draw cards or give you two-for-one trades, so you don't run out of gas.</td></tr>
+  </tbody></table>
+  <p>Play <b>four copies</b> of your best cards. Four copies means you see the card in most games; one copy means you almost never do. Up to four copies of any card except basic lands are allowed.</p>
+  <h3>The mana curve</h3>
+  <p>The "curve" is how many cards you have at each mana value. A good curve lets you use all your mana every turn. For a 60-card midrange deck, aim for something like this:</p>
+  <div class="scurve" aria-label="Example mana curve"><div style="--h:30%"><b>4</b><span>1</span></div><div style="--h:75%"><b>10</b><span>2</span></div><div style="--h:65%"><b>9</b><span>3</span></div><div style="--h:45%"><b>6</b><span>4</span></div><div style="--h:20%"><b>3</b><span>5+</span></div></div>
+  <p>Aggressive decks push the curve left (more one- and two-drops); control decks can lift it right, but need cheap answers to survive the early turns.</p>
+  <h3>Making the colors work</h3>
+  <ul>
+    <li>Two colors is the easiest place to start. A third color needs dual lands to work well.</li>
+    <li>Count the colored symbols in your spells and split your lands in the same proportion. If 70% of your symbols are red, about 70% of your colored mana sources should make red.</li>
+    <li>Cards like <a class="scard" href="#" data-k="blue" data-q="26576" data-img="https://cards.scryfall.io/normal/front/4/f/4f616706-ec97-4923-bb1e-11a69fbaa1f8.jpg">Counterspell</a> ({U}{U}) need two blue sources early; a splash color should only be used for cards with one symbol of that color.</li>
+  </ul>
+  <h3>Cutting cards</h3>
+  <p>Most new decks are too big. When you cut, ask of every card: "Does this help my plan, and would I be happy to draw it on turn 3 and on turn 10?" Cards that only work with three other specific cards usually go first.</p>
+  <div class="stip">💡 <b>Tip:</b> 40-card Limited decks (Draft and Sealed) use 17 lands, about 15–17 creatures and the rest removal and tricks. Commander decks use 36–38 lands plus about 10 ramp cards. More in the <a href="#draft">Draft</a> and <a href="#commander">Commander</a> guides.</div>
+</article>
+
+<article class="sguide" data-g="arche">
+  <h2>⚔️ Archetypes</h2>
+  <p>Almost every deck is one of a few big styles. Knowing which one you are, and which one your opponent is, tells you who should be attacking and who should be defending: the question of "who's the beatdown?".</p>
+  <div class="sarch">
+    <div><h3>🏃 Aggro</h3><p>Cheap, efficient creatures and burn. Win before the opponent's big cards matter, usually by turn 5 or 6. Count damage, attack every turn and don't waste time.</p><p class="scards"><a class="scard" href="#" data-k="red" data-q="10613" data-img="https://cards.scryfall.io/normal/front/3/c/3c0f5411-1940-410f-96ce-6f92513f753a.jpg">Goblin Guide</a> <a class="scard" href="#" data-k="red" data-q="28588" data-img="https://cards.scryfall.io/normal/front/d/6/d6bfa227-4309-40ed-952c-279595eab17e.jpg">Monastery Swiftspear</a> <a class="scard" href="#" data-k="red" data-q="8851" data-img="https://cards.scryfall.io/normal/front/7/6/7673784e-db4b-43a1-8d55-1bb9fc1e284f.jpg">Lightning Bolt</a></p><p><b>Beats:</b> slow control and combo. <b>Loses to:</b> cheap blockers, life gain and board wipes.</p></div>
+    <div><h3>🛡️ Control</h3><p>Answer everything, then win late with a few powerful threats. Counterspells, removal, board wipes and card draw.</p><p class="scards"><a class="scard" href="#" data-k="blue" data-q="26576" data-img="https://cards.scryfall.io/normal/front/4/f/4f616706-ec97-4923-bb1e-11a69fbaa1f8.jpg">Counterspell</a> <a class="scard" href="#" data-k="white" data-q="6750" data-img="https://cards.scryfall.io/normal/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg">Wrath of God</a> <a class="scard" href="#" data-k="multi" data-q="31761" data-img="https://cards.scryfall.io/normal/front/5/d/5d10b752-d9cb-419d-a5c4-d4ee1acb655e.jpg">Teferi, Hero of Dominaria</a></p><p><b>Beats:</b> midrange decks that play one threat at a time. <b>Loses to:</b> fast aggro and resilient threats.</p></div>
+    <div><h3>⚖️ Midrange</h3><p>Efficient creatures and removal at every point of the curve. Play defense against aggro and the aggressor against control.</p><p class="scards"><a class="scard" href="#" data-k="green" data-q="9025" data-img="https://cards.scryfall.io/normal/front/8/b/8be5ee47-8f8a-4e3c-b1a1-9ca0e1fdec7f.jpg">Tarmogoyf</a> <a class="scard" href="#" data-k="black" data-q="31095" data-img="https://cards.scryfall.io/normal/front/b/2/b281a308-ab6b-47b6-bec7-632c9aaecede.jpg">Thoughtseize</a> <a class="scard" href="#" data-k="black" data-q="2938" data-img="https://cards.scryfall.io/normal/front/6/e/6e9d8fe4-fd9b-4923-92bf-7dd6b8fa02e7.jpg">Fatal Push</a></p><p><b>Strength:</b> flexible, good against most decks. <b>Weakness:</b> rarely the best at anything.</p></div>
+    <div><h3>🧩 Combo</h3><p>Put two or three cards together for an effect that wins the game on the spot, often all at once. Protect the combo and find the pieces with card draw and tutors.</p><p class="scards"><a class="scard" href="#" data-k="red" data-q="5874" data-img="https://cards.scryfall.io/normal/front/5/8/580fbbf8-ba7e-4889-a5ea-d066f3ea8cea.jpg">Splinter Twin</a> <a class="scard" href="#" data-k="blue" data-q="3925" data-img="https://cards.scryfall.io/normal/front/7/2/726e8b29-13e9-4138-b6a9-d2a0d8188d1c.jpg">Thassa's Oracle</a> <a class="scard" href="#" data-k="black" data-q="20110" data-img="https://cards.scryfall.io/normal/front/8/d/8d727b9b-6114-414d-9172-16b6e1db41cc.jpg">Demonic Consultation</a></p><p><b>Beats:</b> decks that can't interact. <b>Loses to:</b> counterspells, discard and fast clocks.</p></div>
+    <div><h3>🌊 Tempo</h3><p>Cheap threats plus cheap interaction: counter or bounce what matters for just long enough to win. Spend mana more efficiently than the opponent each turn.</p><p class="scards"><a class="scard" href="#" data-k="blue" data-q="31093" data-img="https://cards.scryfall.io/normal/front/6/9/6904ea20-e504-47da-95a0-08739fdde260.jpg">Delver of Secrets</a> <a class="scard" href="#" data-k="blue" data-q="7049" data-img="https://cards.scryfall.io/normal/front/1/e/1ede3080-8c47-48a0-b757-92c3fa91fac0.jpg">Brainstorm</a> <a class="scard" href="#" data-k="blue" data-q="14577" data-img="https://cards.scryfall.io/normal/front/f/0/f05e9a3e-8a35-4687-85cb-e31b3927a5e2.jpg">Daze</a></p></div>
+    <div><h3>🌱 Ramp</h3><p>Make extra mana early, then cast huge threats before the opponent is ready for them.</p><p class="scards"><a class="scard" href="#" data-k="green" data-q="13569" data-img="https://cards.scryfall.io/normal/front/6/a/6a0b230b-d391-4998-a3f7-7b158a0ec2cd.jpg">Llanowar Elves</a> <a class="scard" href="#" data-k="green" data-q="18198" data-img="https://cards.scryfall.io/normal/front/a/7/a78f5d3f-74d6-4ec1-89c4-e24639d3f4ba.jpg">Cultivate</a> <a class="scard" href="#" data-k="green" data-q="22720" data-img="https://cards.scryfall.io/normal/front/6/d/6d5537da-112e-4679-a113-b5d7ce32a66b.jpg">Primeval Titan</a></p></div>
+    <div><h3>⚰️ Aristocrats</h3><p>Sacrifice your own creatures for value: drain the opponent each time something dies and bring creatures back.</p><p class="scards"><a class="scard" href="#" data-k="black" data-q="6311" data-img="https://cards.scryfall.io/normal/front/b/5/b5275d76-2947-4219-be21-614c7421614a.jpg">Blood Artist</a> <a class="scard" href="#" data-k="black" data-q="15445" data-img="https://cards.scryfall.io/normal/front/c/4/c43609fb-3cee-44e0-98d0-3ecaba1d5767.jpg">Zulaport Cutthroat</a> <a class="scard" href="#" data-k="black" data-q="32448" data-img="https://cards.scryfall.io/normal/front/f/5/f511830b-1c1f-4d30-aa5d-4314726d142e.jpg">Viscera Seer</a></p></div>
+    <div><h3>🪙 Tokens and go-wide</h3><p>Make many small creatures, then make them all bigger at once.</p><p class="scards"><a class="scard" href="#" data-k="white" data-q="14862" data-img="https://cards.scryfall.io/normal/front/9/a/9a52c265-6920-4929-ba0a-70da08df01f1.jpg">Anointed Procession</a> <a class="scard" href="#" data-k="white" data-q="27395" data-img="https://cards.scryfall.io/normal/front/7/1/716d82a1-fb5d-4607-b1fa-e8e9edd4dd77.jpg">Intangible Virtue</a> <a class="scard" href="#" data-k="green" data-q="18301" data-img="https://cards.scryfall.io/normal/front/2/7/276f5cee-a501-4658-bd4d-7a044bf1ccbc.jpg">Craterhoof Behemoth</a></p></div>
+    <div><h3>🪦 Graveyard</h3><p>Fill your own graveyard and use it as a second hand: reanimate huge creatures or flash back spells.</p><p class="scards"><a class="scard" href="#" data-k="black" data-q="20903" data-img="https://cards.scryfall.io/normal/front/3/6/368b6903-5fc4-43e7-bd44-46b8107c8bb4.jpg">Reanimate</a> <a class="scard" href="#" data-k="black" data-q="5370" data-img="https://cards.scryfall.io/normal/front/3/c/3caa9c55-5e3b-436b-84a9-b7ccebf63799.jpg">Entomb</a> <a class="scard" href="#" data-k="black" data-q="32342" data-img="https://cards.scryfall.io/normal/front/4/0/4069e510-f3f3-4668-9f13-3546fa9bc7c3.jpg">Griselbrand</a></p></div>
+    <div><h3>📚 Mill</h3><p>Instead of attacking, put the opponent's library into their graveyard. They lose when they must draw from an empty library.</p><p class="scards"><a class="scard" href="#" data-k="blue" data-q="14833" data-img="https://cards.scryfall.io/normal/front/d/1/d109b70e-862f-4d8a-8b40-ef6dc904868f.jpg">Hedron Crab</a> <a class="scard" href="#" data-k="blue" data-q="18118" data-img="https://cards.scryfall.io/normal/front/7/3/738ce273-c938-42d2-83b2-c4f5f4000b0b.jpg">Ruin Crab</a> <a class="scard" href="#" data-k="blue" data-q="29341" data-img="https://cards.scryfall.io/normal/front/1/0/10a79733-702c-4611-b073-71db7f1158b2.jpg">Maddening Cacophony</a></p></div>
+  </div>
+</article>
+
+<article class="sguide" data-g="formats">
+  <h2>🏆 Formats</h2>
+  <p>A format is a set of rules about which cards you may use. Each one plays very differently. You can check which formats every card is legal in on its page here, under "Legal in".</p>
+  <table class="stable"><thead><tr><th>Format</th><th>Deck</th><th>Cards allowed</th><th>Feels like</th></tr></thead><tbody>
+    <tr><td><b>Standard</b></td><td>60 cards, 4 copies</td><td>The most recent sets (about the last three years)</td><td>The format at Friday Night Magic; changes with every new set.</td></tr>
+    <tr><td><b>Pioneer</b></td><td>60, 4 copies</td><td>Sets since Return to Ravnica (2012)</td><td>Standard's bigger sibling, with a slower-changing card pool.</td></tr>
+    <tr><td><b>Modern</b></td><td>60, 4 copies</td><td>Sets since Eighth Edition (2003), plus Modern Horizons</td><td>Fast and powerful; many decks win by turn 4.</td></tr>
+    <tr><td><b>Legacy</b></td><td>60, 4 copies</td><td>Almost every card, with a banned list</td><td>Brainstorm, Force of Will and decades of powerful cards.</td></tr>
+    <tr><td><b>Vintage</b></td><td>60, 4 copies</td><td>Every card; the strongest are limited to one</td><td>Black Lotus and the Power Nine, mostly played online.</td></tr>
+    <tr><td><b>Pauper</b></td><td>60, 4 copies</td><td>Only cards printed at common</td><td>Cheap to build and surprisingly deep.</td></tr>
+    <tr><td><b>Commander</b></td><td>100 cards, 1 copy each</td><td>Almost every card</td><td>Casual multiplayer with a legendary leader. The most played format today.</td></tr>
+    <tr><td><b>Draft and Sealed</b></td><td>40 cards</td><td>Only what you open</td><td>Build a deck on the spot from new packs.</td></tr>
+  </tbody></table>
+  <p><b>Sideboards:</b> in 60-card formats you have up to 15 extra cards. Between games of a match you swap them in to fight the deck you're facing: more removal against creature decks, more counterspells against combo, graveyard hate against reanimator.</p>
+</article>
+
+<article class="sguide" data-g="commander">
+  <h2>👑 Commander</h2>
+  <p>Commander (also called EDH) is played by three or four players, each with 40 life and a 100-card deck with only one copy of each card (except basic lands). One legendary creature is your <b>commander</b>: it starts in the command zone and you can cast it from there whenever you like. Every card in your deck must match its color identity.</p>
+  <p>Browse every <a href="browse.html?kind=commander">commander</a> by color identity, from the most played down.</p>
+  <h3>A template for 100 cards</h3>
+  <table class="stable"><thead><tr><th>Part</th><th>How many</th><th>Examples</th></tr></thead><tbody>
+    <tr><td>Lands</td><td>36–38</td><td><a class="scard" href="#" data-k="land" data-q="1129" data-img="https://cards.scryfall.io/normal/front/a/7/a73297d2-580c-4174-a427-265f6916d09f.jpg">Command Tower</a>, <a class="scard" href="#" data-k="land" data-q="5139" data-img="https://cards.scryfall.io/normal/front/0/a/0a4a51a3-fb8b-4611-8f94-fbcab547423c.jpg">Exotic Orchard</a> and basics</td></tr>
+    <tr><td>Ramp</td><td>10</td><td><a class="scard" href="#" data-k="colorless" data-q="13905" data-img="https://cards.scryfall.io/normal/front/f/c/fc817e07-c1f3-469f-9cf7-0945dea7400f.jpg">Sol Ring</a>, <a class="scard" href="#" data-k="colorless" data-q="1555" data-img="https://cards.scryfall.io/normal/front/7/9/795df2ee-fbfc-4961-852c-e3ec50cc52da.jpg">Arcane Signet</a>, <a class="scard" href="#" data-k="green" data-q="18198" data-img="https://cards.scryfall.io/normal/front/a/7/a78f5d3f-74d6-4ec1-89c4-e24639d3f4ba.jpg">Cultivate</a></td></tr>
+    <tr><td>Card draw</td><td>10</td><td><a class="scard" href="#" data-k="blue" data-q="10795" data-img="https://cards.scryfall.io/normal/front/9/f/9f37c5b6-a59c-45cd-9a99-e9357fe9ea1b.jpg">Rhystic Study</a>, <a class="scard" href="#" data-k="black" data-q="31164" data-img="https://cards.scryfall.io/normal/front/0/7/0784b6f0-9ebf-43d2-ba0f-a6bc93ba0c48.jpg">Phyrexian Arena</a>, <a class="scard" href="#" data-k="green" data-q="16540" data-img="https://cards.scryfall.io/normal/front/4/e/4e9c9e24-7f41-402c-b346-e553cee90c58.jpg">Harmonize</a></td></tr>
+    <tr><td>Single-target removal</td><td>8–10</td><td><a class="scard" href="#" data-k="white" data-q="23106" data-img="https://cards.scryfall.io/normal/front/f/7/f7e12477-d59f-442b-a678-1be746d0b7be.jpg">Swords to Plowshares</a>, <a class="scard" href="#" data-k="green" data-q="15514" data-img="https://cards.scryfall.io/normal/front/1/9/1929cf4b-0d18-4f7d-a631-621a378ff015.jpg">Beast Within</a>, <a class="scard" href="#" data-k="red" data-q="1025" data-img="https://cards.scryfall.io/normal/front/f/b/fb8d8106-b9bd-405c-886e-72fc301c65e1.jpg">Chaos Warp</a></td></tr>
+    <tr><td>Board wipes</td><td>2–4</td><td><a class="scard" href="#" data-k="white" data-q="6750" data-img="https://cards.scryfall.io/normal/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg">Wrath of God</a>, <a class="scard" href="#" data-k="red" data-q="15915" data-img="https://cards.scryfall.io/normal/front/7/d/7d4b1d44-126e-4987-9a9f-f0f9627a09cb.jpg">Blasphemous Act</a></td></tr>
+    <tr><td>Your plan</td><td>about 30</td><td>The creatures and spells that work with your commander.</td></tr>
+  </tbody></table>
+  <h3>How to win more Commander games</h3>
+  <ul>
+    <li><b>Don't be the biggest threat too early.</b> Three opponents can gang up on you. Build quietly, then win in one or two big turns.</li>
+    <li><b>Remove what threatens the whole table,</b> and point out when someone else is about to win, so the table deals with them together.</li>
+    <li><b>Talk about power level before the game.</b> A casual precon and a tuned deck aren't fun together. Many groups use "brackets" from 1 (casual) to 5 (competitive).</li>
+    <li><b>Protect your commander:</b> it costs 2 more to cast each time it comes back from the command zone. <a class="scard" href="#" data-k="colorless" data-q="26107" data-img="https://cards.scryfall.io/normal/front/3/b/3b69b12e-ef29-455c-8939-eacf44c6c3f6.jpg">Swiftfoot Boots</a> and <a class="scard" href="#" data-k="colorless" data-q="26314" data-img="https://cards.scryfall.io/normal/front/6/5/659ef698-96ea-4fa9-b63c-0da93a2d1e78.jpg">Lightning Greaves</a> help.</li>
+  </ul>
+  <p class="scards">Popular commanders to start with: <a class="scard" href="#" data-k="multi" data-q="16474" data-img="https://cards.scryfall.io/normal/front/d/0/d0d33d52-3d28-4635-b985-51e126289259.jpg">Atraxa, Praetors' Voice</a> <a class="scard" href="#" data-k="multi" data-q="8532" data-img="https://cards.scryfall.io/normal/front/a/5/a577ba08-0aa8-45be-aa83-d5078770127c.jpg">Edgar Markov</a> <a class="scard" href="#" data-k="multi" data-q="17691" data-img="https://cards.scryfall.io/normal/front/1/0/10d42b35-844f-4a64-9981-c6118d45e826.jpg">The Ur-Dragon</a> <a class="scard" href="#" data-k="red" data-q="13526" data-img="https://cards.scryfall.io/normal/front/8/2/824b2d73-2151-4e5e-9f05-8f63e2bdcaa9.jpg">Krenko, Mob Boss</a></p>
+</article>
+
+<article class="sguide" data-g="draft">
+  <h2>📦 Draft and Sealed</h2>
+  <p>In <b>Draft</b>, eight players sit around a table and open a pack. Each takes one card and passes the rest on, until every card is taken; this happens three times. In <b>Sealed</b>, you open six packs and build from what you get. Either way you build a 40-card deck: about 17 lands, 15–17 creatures and the rest removal and tricks.</p>
+  <h3>Picking cards: BREAD</h3>
+  <p>An old rule of thumb for what to take first:</p>
+  <ol>
+    <li><b>Bombs:</b> cards that win the game on their own if not answered.</li>
+    <li><b>Removal:</b> anything that kills or neutralizes a creature.</li>
+    <li><b>Evasion:</b> creatures that are hard to block, like flyers.</li>
+    <li><b>Aggro:</b> efficient creatures for their mana cost.</li>
+    <li><b>Duds:</b> what's left; play as few as you can.</li>
+  </ol>
+  <h3>Reading signals</h3>
+  <p>If a strong card of one color reaches you late in a pack (say, sixth pick), the players before you probably aren't in that color: it's "open". Stay flexible in pack one, then commit to the two colors that keep flowing. In pack two, cards pass the other way, so you see what your neighbor on the other side is taking.</p>
+  <h3>Building the deck</h3>
+  <ul>
+    <li>Play two colors. Splash a third only for a bomb or premium removal, with a few lands or fixers.</li>
+    <li>Fill the curve: about five two-drops, four or five three-drops and three or four four-drops.</li>
+    <li>Creatures win Limited games. A deck with fewer than 14 usually struggles.</li>
+  </ul>
+  <div class="stip">💡 <b>Tip:</b> sites like 17lands publish win rates for every card in a new set. Look at them after a few drafts and compare with your own picks.</div>
+</article>
+
+<article class="sguide" data-g="play">
+  <h2>🧠 Playing better</h2>
+  <h3>The mulligan</h3>
+  <p>If your opening seven cards are bad, you can shuffle and draw seven new cards, then put one on the bottom for each mulligan you've taken (the "London mulligan"). Keep a hand with two to four lands and spells you can cast. Mulligan a hand with zero, one, six or seven lands: it loses more often than a six-card hand.</p>
+  <h3>Card advantage</h3>
+  <p>Each card is a resource. A spell that kills two creatures, or a creature that draws a card when it enters, gives you a "two-for-one". Over a long game, the player with more cards usually wins. That's why cards like <a class="scard" href="#" data-k="blue" data-q="10795" data-img="https://cards.scryfall.io/normal/front/9/f/9f37c5b6-a59c-45cd-9a99-e9357fe9ea1b.jpg">Rhystic Study</a> and <a class="scard" href="#" data-k="black" data-q="31164" data-img="https://cards.scryfall.io/normal/front/0/7/0784b6f0-9ebf-43d2-ba0f-a6bc93ba0c48.jpg">Phyrexian Arena</a> are so popular.</p>
+  <h3>Tempo</h3>
+  <p>Tempo is about using your mana well. Spending one mana to answer a three-mana card puts you ahead on tempo even if no card is gained. Try to use all your mana every turn.</p>
+  <h3>Combat</h3>
+  <ul>
+    <li>Before attacking, ask what the opponent can do with their untapped mana. Two open blue mana may well be a counterspell.</li>
+    <li>Make attacks your opponent can't block well, and blocks they can't punish with a trick.</li>
+    <li>Life is a resource too: you don't need to block every attack early, only the ones that matter.</li>
+  </ul>
+  <h3>Sequencing</h3>
+  <ul>
+    <li>Play your land before casting spells, unless a spell could change which land you want (like card draw).</li>
+    <li>Cast sorcery-speed cards before combat only if they help the attack; otherwise wait, so the opponent has less information.</li>
+    <li>Hold instants until the end of your opponent's turn when you can: you keep your options open.</li>
+  </ul>
+</article>
+
+<article class="sguide" data-g="mistakes">
+  <h2>⚠️ Common mistakes</h2>
+  <ol>
+    <li><b>Too few lands.</b> Most new decks have 18–20 lands in 60 cards. Start at 24 and only cut if you flood.</li>
+    <li><b>Too many colors.</b> Every extra color makes it harder to cast your spells on time.</li>
+    <li><b>Only big cards.</b> A deck full of six-drops loses before it casts them. Fill the curve from two up.</li>
+    <li><b>No removal.</b> Every deck needs answers to the opponent's best creature.</li>
+    <li><b>One copy of everything</b> (outside Commander). Consistency wins: play four of your best cards.</li>
+    <li><b>Attacking into open mana without thinking.</b> Ask "what could they have?" before every attack.</li>
+    <li><b>Using removal on the first creature you see.</b> Save premium answers for real threats.</li>
+    <li><b>Forgetting triggers.</b> Read your board at the start of each turn: upkeep and "whenever" abilities are easy to miss.</li>
+  </ol>
+</article>
+
+<article class="sguide" data-g="words">
+  <h2>📖 Words to know</h2>
+  <dl class="sdl">
+    <dt>Mana value</dt><dd>The total amount of mana in a card's cost. <a class="scard" href="#" data-k="blue" data-q="26576" data-img="https://cards.scryfall.io/normal/front/4/f/4f616706-ec97-4923-bb1e-11a69fbaa1f8.jpg">Counterspell</a> ({U}{U}) has mana value 2. Listed for every card on this site.</dd>
+    <dt>Tap / untap</dt><dd>Turning a card sideways to use it (to attack or make mana). It untaps at the start of your turn.</dd>
+    <dt>Removal</dt><dd>Any card that gets rid of an opponent's card.</dd>
+    <dt>Board wipe</dt><dd>A spell that destroys many or all creatures at once, like <a class="scard" href="#" data-k="white" data-q="6750" data-img="https://cards.scryfall.io/normal/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg">Wrath of God</a>.</dd>
+    <dt>Ramp</dt><dd>Cards that give you more mana than one land a turn, like <a class="scard" href="#" data-k="colorless" data-q="13905" data-img="https://cards.scryfall.io/normal/front/f/c/fc817e07-c1f3-469f-9cf7-0945dea7400f.jpg">Sol Ring</a>.</dd>
+    <dt>Tutor</dt><dd>A card that searches your library for another card, like <a class="scard" href="#" data-k="black" data-q="16893" data-img="https://cards.scryfall.io/normal/front/a/2/a24b4cb6-cebb-428b-8654-74347a6a8d63.jpg">Demonic Tutor</a>.</dd>
+    <dt>Bomb</dt><dd>In Limited, a card that wins the game on its own if not answered.</dd>
+    <dt>Splash</dt><dd>Adding a few cards of a third color to a two-color deck.</dd>
+    <dt>Clock</dt><dd>How many turns until a player dies at the current rate of damage.</dd>
+    <dt>Flood / screw</dt><dd>Drawing too many lands (flood) or too few (screw).</dd>
+    <dt>Value</dt><dd>Getting more than one card's worth out of a card.</dd>
+    <dt>ETB</dt><dd>"Enters the battlefield": abilities that happen when a permanent comes into play.</dd>
+    <dt>Precon</dt><dd>A preconstructed deck sold ready to play.</dd>
+    <dt>Reserved List</dt><dd>Old cards Wizards has promised never to reprint, like <a class="scard" href="#" data-k="colorless" data-q="10451" data-img="https://cards.scryfall.io/normal/front/b/0/b0faa7f2-b547-42c4-a810-839da50dadfe.jpg">Black Lotus</a>; many are expensive.</dd>
+  </dl>
+</article>
+
+<p class="muted sfoot">These guides are written for the World Magic Card Atlas. Magic has many more rules than fit here: the official <a href="https://magic.wizards.com/en/rules" target="_blank" rel="noopener">Comprehensive Rules</a> settle every question. Card images © Wizards of the Coast, shown for identification. Unofficial Fan Content permitted under the Fan Content Policy.</p>
+</main>
+<script src="mtgart.js"></script>
+<script src="wikitext.js"></script>
+<script src="common.js"></script>
+<script src="lang.js"></script>
+<script>
+(function () {
+  "use strict";
+  const tabs = [...document.querySelectorAll("#stabs button")], guides = [...document.querySelectorAll(".sguide")];
+  function show(t, scroll) { if (!guides.some(g => g.dataset.g === t)) t = "start";
+    tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.t === t)); guides.forEach(g => g.hidden = g.dataset.g !== t);
+    if (scroll) document.getElementById("stabs").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  document.getElementById("stabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; history.replaceState(null, "", "#" + b.dataset.t); show(b.dataset.t, true); });
+  window.addEventListener("hashchange", () => show(location.hash.slice(1), true));
+  show(location.hash.slice(1) || "start");
+  // card names in rows of examples show their picture
+  document.querySelectorAll(".scards .scard").forEach(a => { a.insertAdjacentHTML("afterbegin", `<img src="${a.dataset.img}" alt="${a.textContent.replace(/"/g, "&quot;")}" width="118" height="164" loading="lazy" referrerpolicy="no-referrer">`); });
+  // clicking a card opens it; hovering a card name in the text shows its picture
+  document.addEventListener("click", e => { const a = e.target.closest(".scard"); if (!a) return; e.preventDefault(); MA.open(a.dataset.k, a.dataset.q); });
+  const pop = document.createElement("img"); pop.className = "spop"; pop.hidden = true; pop.alt = ""; document.body.appendChild(pop);
+  document.addEventListener("mouseover", e => { const a = e.target.closest(".sguide .scard"); if (!a || a.closest(".scards")) return; pop.src = a.dataset.img; pop.hidden = false; });
+  document.addEventListener("mousemove", e => { if (pop.hidden) return; const x = e.clientX + 18 + 220 > innerWidth ? e.clientX - 238 : e.clientX + 18, y = Math.min(e.clientY - 40, innerHeight - 320); pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px"; });
+  document.addEventListener("mouseout", e => { if (e.target.closest(".scard")) pop.hidden = true; });
+})();
+</script>
+<script src="chat.js" data-site="World Magic Card Atlas" data-repo="enzo-bet/world-magic-card-atlas" data-repo-id="" data-category="General" data-category-id="" defer></script>
+<script src="atlas-links.js" data-site="mtg" defer></script>
+<script src="/mobile.js" defer></script>
+</body>
+</html>
